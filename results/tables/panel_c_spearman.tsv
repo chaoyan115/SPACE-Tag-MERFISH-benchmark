@@ -1,0 +1,2 @@
+sections	min_frags	n_promoters	spearman_rho	p_value
+H3K4me3_S1 + H3K4me3_S2 + H3K4me3_S3	100	63	0.6983	2e-10

@@ -1,0 +1,8 @@
+# raw inputs are downloaded, not versioned
+data/zenodo/
+data/fragments/
+*.bam
+*.bai
+.DS_Store
+__pycache__/
+.Rhistory

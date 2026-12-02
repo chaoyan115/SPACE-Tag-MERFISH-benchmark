@@ -1,0 +1,10 @@
+section	mark	role
+H3K27ac_S1	H3K27ac	panel a
+H3K4me3_S1	H3K4me3	panels b and c
+H3K4me3_S2	H3K4me3	panel c
+H3K4me3_S3	H3K4me3	panel c
+H3K4me3_S4	H3K4me3	section selection
+H3K4me3_S5	H3K4me3	section selection
+H3K4me3_S6	H3K4me3	section selection
+H3K4me3_S7	H3K4me3	section selection
+H3K4me3_S8	H3K4me3	section selection (defines the fixed promoter set only)
