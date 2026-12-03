@@ -20,13 +20,13 @@ SEC <- data.table(section = c("H3K27ac_S1", "H3K4me3_S1"), mark = c("H3K27ac", "
                   loci = c("139 enhancers +/-1 kb", "127 promoters"),
                   lim = c(0.4878, 0.5601))
 
-KEEP <- c("Isocortex", "HPF", "TH", "HY", "STR", "PAL", "CTXsp", "AMY", "OLF", "fiber tracts")
-RORD <- c("TH", "HPF", "OLF", "CTXsp", "AMY", "HY", "PAL", "fiber tracts", "Isocortex", "STR")
-ACOL <- c(TH = "#A14F4D", HPF = "#EF8636", OLF = "#C4D690", CTXsp = "#D57DBE", AMY = "#D57DBE", HY = "#8D69B8",
-          PAL = "#8C8FAB", "fiber tracts" = "#519E3E", Isocortex = "#D8D8D8", STR = "#58BBCC", other = "#F2F2F2")
-ALAB <- c(TH = "Thalamus", HPF = "Hippocampus", OLF = "Olfactory areas", CTXsp = "Cortical subplate", AMY = "Amygdala",
-          HY = "Hypothalamus", PAL = "Pallidum", "fiber tracts" = "Fiber tracts", Isocortex = "Isocortex",
-          STR = "Striatum", other = "Other")
+# Region colours, labels and legend order: the shared anatomy palette (v2), data/common/anatomy_palette.json.
+# Any region not in the palette (ventricles, root, outside the atlas, unannotated) is drawn as "other".
+PAL <- jsonlite::fromJSON(file.path(REPO, "data/common/anatomy_palette.json"))
+RORD <- PAL$order
+ACOL <- vapply(RORD, function(k) PAL$regions[[k]]$hex, "")
+ALAB <- vapply(RORD, function(k) PAL$regions[[k]]$label, "")
+KEEP <- setdiff(RORD, "other")
 
 gauss <- function(x, y, sig) { W <- exp(-(outer(x, x, "-")^2 + outer(y, y, "-")^2) / (2 * sig^2)); W[W < 1e-3] <- 0; W }
 
@@ -43,7 +43,7 @@ prep <- function(s) {
   d <- merge(fread(file.path(SP, paste0(s, "_spots.tsv.gz"))),
              fread(file.path(CN, paste0(s, "_spot_counts.tsv.gz"))), by = "barcode")
   d[!region %in% KEEP | is.na(region), region := "other"]
-  d[, region := factor(region, levels = c(RORD, "other"))]
+  d[, region := factor(region, levels = RORD)]
   d[, `:=`(x = col * 50, y = row * 86.60254)]
   # orient every section the same way: hippocampus above thalamus, midline on the left
   fy <- if (mean(d[region == "HPF", y]) > mean(d[region == "TH", y])) -1 else 1
@@ -68,7 +68,7 @@ row_plot <- function(r) {
               r$section, nrow(d), sum(d$total_frags), sum(d$locus_frags), quantile(d$lfc, .01), quantile(d$lfc, .99)))
   p1 <- tile(ggplot(d, aes(px, py, fill = region))) +
     scale_fill_manual(values = ACOL, labels = ALAB, drop = TRUE, name = NULL) + th +
-    guides(fill = guide_legend(nrow = 3, keywidth = unit(.2, "cm"), keyheight = unit(.2, "cm"))) +
+    guides(fill = guide_legend(nrow = 4, keywidth = unit(.2, "cm"), keyheight = unit(.2, "cm"))) +
     labs(title = sprintf("%s\n%s", r$section, r$annot))
   p2 <- tile(ggplot(d, aes(px, py, fill = lfc))) +
     geom_contour(data = x$grid, aes(gx, gy, z = v), breaks = .5, inherit.aes = FALSE,
@@ -82,4 +82,6 @@ row_plot <- function(r) {
 rows <- lapply(seq_len(nrow(SEC)), function(i) wrap_elements(row_plot(SEC[i])))
 p <- wrap_plots(rows, ncol = 1) + plot_annotation(tag_levels = "a")
 out <- file.path(OUT, "panels_ab_maps.pdf")
-ggsave(out, p, width = 6.4, height = 6.4); cat("wrote", out, "\n")
+ggsave(out, p, width = 7.2, height = 6.8); cat("wrote", out, "\n")
+dir.create(file.path(REPO, "results/tables"), showWarnings = FALSE, recursive = TRUE)
+fwrite(SEC[, .(section, mark, colour_limit = lim)], file.path(REPO, "results/tables/map_colour_limits.tsv"), sep = "\t")

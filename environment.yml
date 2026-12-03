@@ -12,6 +12,8 @@ dependencies:
   - htslib              # bgzip, tabix
   - r-base=4.4.3
   - r-data.table=1.17.8
+  - r-jsonlite=2.0.0
+  - jupyter            # notebooks/
   - r-ggplot2=4.0.2
   - r-ggrastr=1.0.2
   - r-ggrepel=0.9.8

@@ -18,6 +18,5 @@ if [[ ${1:-} == --from-raw ]]; then
   done
 fi
 python scripts/05_promoter_layers.py .
-python scripts/06_section_selection.py .
 Rscript scripts/04_maps.R .
 Rscript scripts/07_panel_c.R .

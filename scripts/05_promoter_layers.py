@@ -3,7 +3,8 @@
 
 For each section, spots in isocortical layers 2/3 and 4 (upper) and layers 5 and 6 (deep; 6a and 6b combined,
 layer 1 excluded) are taken from the Allen CCFv3 registration. Promoter fragments and total fragments are summed
-over the upper and the deep spots of the pooled sections. Layer preference = log2 of the upper rate over the deep
+over the upper and the deep spots of the pooled sections (by default the six sections H3K4me3_S2 to H3K4me3_S7).
+Layer preference = log2 of the upper rate over the deep
 rate, where rate = promoter fragments / total fragments of the layer group. Agreement with MERFISH is the Spearman
 correlation over promoters with at least MIN_FRAGS pooled fragments in layers 2/3 to 6.
 
@@ -58,7 +59,7 @@ def load_merfish(repo, path=None):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("repo", nargs="?", default=".")
-    ap.add_argument("--sections", default="H3K4me3_S1,H3K4me3_S2,H3K4me3_S3")
+    ap.add_argument("--sections", default="H3K4me3_S2,H3K4me3_S3,H3K4me3_S4,H3K4me3_S5,H3K4me3_S6,H3K4me3_S7")
     ap.add_argument("--min-frags", type=int, default=100)
     ap.add_argument("--merfish", default=None, help="MERFISH table (default data/merfish/lu2022_H3K4me3_layer_preference.tsv)")
     ap.add_argument("--tag", default="panel_c", help="prefix of the output tables")
