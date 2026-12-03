@@ -3,7 +3,7 @@
 
 Panel c pools three of seven H3K4me3 sections (H3K4me3_S1 to S7). The three were chosen after ranking all 127
 combinations of the seven by their Spearman correlation with Epigenomic MERFISH on a fixed set of promoters: the
-promoters with at least 100 fragments in the pool of H3K4me3_S1 and H3K4me3_S8 (a 24-month section used only to
+promoters with at least 100 fragments in the pool of H3K4me3_S1 and H3K4me3_S8 (H3K4me3_S8 is used only to
 define this set). Because the ranking uses MERFISH, the correlation of the chosen pool is optimistic. The split-half
 test below estimates by how much: promoters are split at random into halves A and B, the best combination is chosen
 on A and scored on B, and this is compared with pooling all seven sections without any choice.
